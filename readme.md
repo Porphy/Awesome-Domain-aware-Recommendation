@@ -1,8 +1,10 @@
 # A Comprehensive Survey on Domain-aware Recommendation
+
+
 <br />
 
 > **Abstract**  
-Recommender systems increasingly operate in heterogeneous environments involving multiple domains, where user populations, item spaces, and interaction contexts vary significantly. Traditional approaches that assume a homogeneous data distribution often fail to capture domain-shared and domain-specific characteristics and may lead to suboptimal representation learning and ineffective knowledge sharing across domains, motivating the development of **domain-aware recommendation (DAR)**. Although substantial progress has been made, existing surveys mainly focus on specific settings, such as cross-domain recommendation (CDR), and lack a unified view of how domain information is systematically utilized. In this survey, we present a comprehensive review of DAR from a domain-centric perspective. We propose a novel taxonomy that organizes existing methods into four key stages: **Domain Relation Discovery**, **Domain-aware Representation Learning**, **Domain Knowledge Adapation**, and **Domain-aware Optimization**. Based on this taxonomy, we systematically review representative approaches, summarize commonly used datasets, and discuss emerging trends such as large language models. Finally, we highlight open challenges and future research directions. 
+Recommender systems increasingly operate in heterogeneous environments involving multiple domains, where user populations, item spaces, and interaction contexts vary significantly. Traditional approaches that assume a homogeneous data distribution often fail to capture domain-shared and domain-specific characteristics and may lead to suboptimal representation learning and ineffective knowledge sharing across domains, motivating the development of **domain-aware recommendation (DAR)**. Although substantial progress has been made, existing surveys mainly focus on specific settings, such as cross-domain recommendation (CDR), and lack a unified view of how domain information is systematically utilized. In this survey, we present a comprehensive review of DAR from a domain-centric perspective. We propose a novel taxonomy that organizes existing methods into four key stages: **Domain Relation Discovery**, **Domain-aware Representation Learning**, **Domain Knowledge Adaptation**, and **Domain-aware Refinement**. Based on this taxonomy, we systematically review representative approaches, summarize commonly used datasets, and discuss emerging trends such as large language models. Finally, we highlight open challenges and future research directions. 
 
 
 ![teaser](Overview.jpg)
@@ -13,7 +15,7 @@ Recommender systems increasingly operate in heterogeneous environments involving
 - [Domain-aware Representation Learning](#Domain-aware-Representation-Learning)
 - [Domain-specific Knowledge Customization](#Domain-specific-Knowledge-Customization)
 - [Domain-shared Knowledge Transfer](#Domain-shared-Knowledge-Transfer)
-- [Domain-aware Optimization](#Domain-aware-Optimization)
+- [Domain-aware Refinement](#Domain-aware-Refinement)
 - [LLM-driven Domain-aware Recommendation](#LLM-driven-Domain-aware-Recommendation)
 - [Dataset and Benchmark](#Dataset-and-Benchmark)
 - [Future Directions and Challenges](#Future-Directions-and-Challenges)
@@ -23,7 +25,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="Preliminary"></a>
 
-### 🎯 Preliminary
+### Preliminary
+
+#### 🌟 Implicit Domains
 
 - **HierRec: Scenario-Aware Hierarchical Modeling for Multi-scenario Recommendations.** [CIKM'24] [_[paper]_](https://dl.acm.org/doi/10.1145/3627673.3679615) [_[code]_](https://github.com/Gaojingtong/HierRec)
 
@@ -37,7 +41,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="Domain-Relation-Discovery"></a>
 
-### 🔍 Domain-Relation-Discovery
+### Domain Relation Discovery
+
+#### 🌟 Latent Domain Relations
 
 - **Measure Domain's Gap: A Similar Domain Selection Principle for Multi-Domain Recommendation.** [KDD'25] [_[paper]_](https://dl.acm.org/doi/10.1145/3711896.3737043) [_[code]_](https://github.com/Applied-Machine-Learning-Lab/SDSP)
 
@@ -45,7 +51,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="Domain-aware-Representation-Learning"></a>
 
-### 🧠 Domain-aware-Representation-Learning
+### Domain-aware Representation Learning
+
+#### 🌟 Representation Alignment
 
 - **Low-dimensional alignment for cross-domain recommendation.** [CIKM'21] [_[paper]_](https://dl.acm.org/doi/abs/10.1145/3459637.3482137)
 
@@ -75,6 +83,7 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **User distribution mapping modelling with collaborative filtering for cross domain recommendation.** [WWW'24] [_[paper]_](https://dl.acm.org/doi/abs/10.1145/3589334.3645331)
 
+#### 🌟 Representation Disentanglement
 
 - **DisenCDR: Learning Disentangled Representations for Cross-Domain Recommendation.** [SIGIR'22] [_[paper]_](https://dl.acm.org/doi/10.1145/3477495.3531967) [_[code]_](https://github.com/cjx96/DisenCDR)
 
@@ -106,7 +115,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="Domain-specific Knowledge-Customization"></a>
 
-### 🛠️ Domain-specific-Knowledge-Customization
+### Domain-specific Knowledge Customization
+
+#### 🌟  Architecture-based Paradigm
 
 - **STAR: One Model to Serve All: Star Topology Adaptive Recommender for Multi-Domain CTR Prediction.** [CIKM'21] [_[paper]_](https://dl.acm.org/doi/10.1145/3459637.3481941) [_[code]_](https://github.com/Xiaopengli1/Scenario-Wise-Rec/)
 
@@ -128,7 +139,7 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **MUSENET: Multi-Scenario Learning for Repeat-Aware Personalized Recommendation.** [WSDM'23] [_[paper]_](https://dl.acm.org/doi/10.1145/3539597.3570414)
 
-- **M³oE: Multi-Domain Multi-Task Mixture-of Experts Recommendation Framework.** [SIGIR'24] [_[paper]_](https://dl.acm.org/doi/10.1145/3626772.3657686) [_[code]_](https://github.com/Applied-Machine-Learning-Lab/M3oE)
+- **M$^3$oE: Multi-Domain Multi-Task Mixture-of Experts Recommendation Framework.** [SIGIR'24] [_[paper]_](https://dl.acm.org/doi/10.1145/3626772.3657686) [_[code]_](https://github.com/Applied-Machine-Learning-Lab/M3oE)
 
 - **Crocodile: Cross Experts Covariance for Disentangled Learning in Multi-Domain Recommendation.** [CIKM'25] [_[paper]_](https://arxiv.org/abs/2405.12706)
 
@@ -141,9 +152,15 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **PLATE: A Prompt-Enhanced Paradigm for Multi-Scenario Recommendations.** [SIGIR'23] [_[paper]_](https://dl.acm.org/doi/10.1145/3539618.3591750) [_[code]_](https://github.com/Applied-Machine-Learning-Lab/PLATE)
 
-- **PEPNet: Parameter and Embedding Personalized Network for Infusing with Personalized Prior Information.** [KDD'23] [_[paper]_](https://dl.acm.org/doi/10.1145/3580305.3599884) [_[code]_](https://github.com/Xiaopengli1/Scenario-Wise-Rec/)
+- **A Contrastive Pretrain Model with Prompt Tuning for Multi-center Medication Recommendation.** [TOIS'25] [_[paper]_](https://dl.acm.org/doi/10.1145/3706631) (https://github.com/liuqidong07/TEMPT)
+
+- **UniEmbedding: Learning Universal Multi-Modal Multi-Domain Item Embeddings via User-View Contrastive Learning.** [CIKM'24] [_[paper]_](https://dl.acm.org/doi/10.1145/3627673.3680098)
+
+- **Semantic-enhanced Co-attention Prompt Learning for Non-overlapping Cross-domain Recommendation.** [TOIS'25] [_[paper]_](https://dl.acm.org/doi/full/10.1145/3742422) [_[code]_](https://github.com/songchenlong/TCPLP)
 
 - **M2M: Leaving no one behind: A multi-scenario multi-task meta learning approach for advertiser modeling.** [WSDM'22] [_[paper]_](https://dl.acm.org/doi/10.1145/3488560.3498479) [_[code]_](https://github.com/Xiaopengli1/Scenario-Wise-Rec/)
+
+- **PEPNet: Parameter and Embedding Personalized Network for Infusing with Personalized Prior Information.** [KDD'23] [_[paper]_](https://dl.acm.org/doi/10.1145/3580305.3599884) [_[code]_](https://github.com/Xiaopengli1/Scenario-Wise-Rec/)
 
 - **3MN: Three Meta Networks for Multi-Scenario and Multi-Task Learning in Online Advertising Recommender Systems.** [CIKM'23] [_[paper]_](https://dl.acm.org/doi/abs/10.1145/3583780.3614651)
 
@@ -163,6 +180,8 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **OptMSM: Optimizing Multi-Scenario Modeling for Click-Through Rate Prediction.** [ECML-PKDD'23] [_[paper]_](https://arxiv.org/abs/2306.13382)
 
+#### 🌟 Input-side Adaptation
+
 - **MultiFS: Automated Multi-Scenario Feature Selection in Deep Recommender Systems.** [WSDM'24] [_[paper]_](https://dl.acm.org/doi/10.1145/3616855.3635859) [_[code]_](https://github.com/ChaohuaYang/MultiFS)
 
 - **SSIM: Scenario Shared Instance Modeling for Click-through Rate Prediction.** [KDD'25] [_[paper]_](https://dl.acm.org/doi/10.1145/3690624.3709390) [_[code]_](https://github.com/dgliu/KDD25_SSIM)
@@ -171,7 +190,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="Domain-shared-Knowledge-Transfer"></a>
 
-### 🔄 Domain-shared-Knowledge-Transfer
+### Domain-shared Knowledge Transfer
+
+#### 🌟 Entity Embedding Mapping
 
 - **Cross-domain recommendation: An embedding and mapping approach.** [IJCAI'17] [_[paper]_](https://www.ijcai.org/Proceedings/2017/0343.pdf) [_[code]_](https://github.com/MaJining92/EMCDR)
 
@@ -182,6 +203,8 @@ Recommender systems increasingly operate in heterogeneous environments involving
 - **Dual metric learning for effective and efficient cross-domain recommendations.** [TKDE'21] [_[paper]_](https://ieeexplore.ieee.org/document/9409658)
 
 - **Personalized Transfer of User Preferences for Cross-domain Recommendation.** [WSDM'22] [_[paper]_](https://dl.acm.org/doi/10.1145/3488560.3498392) [_[code]_](https://github.com/easezyc/WSDM2022-PTUPCDR)
+
+#### 🌟 Clustered Pattern Transfer
 
 - **Can movies and books collaborate? cross-domain collaborative filtering for sparsity reduction.** [IJCAI'09] [_[paper]_](https://www.ijcai.org/Proceedings/09/Papers/338.pdf)
 
@@ -194,6 +217,8 @@ Recommender systems increasingly operate in heterogeneous environments involving
 - **Improving cross-domain recommendation through probabilistic cluster-level latent factor model.** [AAAI'15] [_[paper]_](https://cdn.aaai.org/ojs/9706/9706-13-13234-1-2-20201228.pdf)
 
 - **Robust transfer learning for cross-domain collaborative filtering using multiple rating patterns approximation.** [WSDM'18] [_[paper]_](https://dl.acm.org/doi/10.1145/3159652.3159675)
+
+#### 🌟 Model-based Knowledge Integration
 
 - **Conet: Collaborative cross networks for cross-domain recommendation.** [CIKM'18] [_[paper]_](https://dl.acm.org/doi/10.1145/3269206.3271684)
 
@@ -225,13 +250,17 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **Domain-oriented knowledge transfer for cross-domain recommendation.** [TMM'24] [_[paper]_](https://ieeexplore.ieee.org/abstract/document/10509785) [_[code]_](https://github.com/zxxxl123/DKTCDR)
 
-<a id="Domain-aware-Optimization"></a>
+<a id="Domain-aware-Refinement"></a>
 
-### ⚙️ Domain-aware-Optimization
+### Domain-aware Refinement
+
+#### 🌟 Objective Conflict
 
 - **Loss harmonizing for multi-scenario CTR prediction.** [RecSys'23] [_[paper]_](https://dl.acm.org/doi/10.1145/3604915.3608865)
 
 - **MAMDR: A model agnostic learning framework for multi-domain recommendation.** [ICDE'23] [_[paper]_](https://ieeexplore.ieee.org/document/10184887) [_[code]_](https://github.com/RManLuo/MAMDR)
+
+#### 🌟 Domain Shift
 
 - **Distributionally robust graph-based recommendation system.** [WWW'24] [_[paper]_](https://dl.acm.org/doi/abs/10.1145/3589334.3645598) [_[code]_](https://github.com/WANGBohaO-jpg/DR-GNN)
 
@@ -241,9 +270,11 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **Advancing loss functions in recommender systems: a comparative study with a Rényi divergence-based solution.** [AAAI'25] [_[paper]_](https://ojs.aaai.org/index.php/AAAI/article/view/33450) [_[code]_](https://github.com/cynthia-shengjia/AAAI-2025-DrRL)
 
-- **Distributionally Robust Optimization for Unbiased Learning to Rank.** [SIGIR'25] [_[paper]_](https://dl.acm.org/doi/10.1145/3726302.3729954) [_[code]_](https://github.com/Diligentspring/DRO-for-ULTR)
+- **Distributionally Robust Refinement for Unbiased Learning to Rank.** [SIGIR'25] [_[paper]_](https://dl.acm.org/doi/10.1145/3726302.3729954) [_[code]_](https://github.com/Diligentspring/DRO-for-ULTR)
 
 - **Pareto Invariant Representation Learning for Multimedia Recommendation.** [MM'23] [_[paper]_](https://dlnext.acm.org/doi/10.1145/3581783.3612591)
+
+#### 🌟 Privacy Protection
 
 - **Cross-domain recommendation without sharing user-relevant data.** [WWW'19] [_[paper]_](https://dl.acm.org/doi/10.1145/3308558.3313538)
 
@@ -270,7 +301,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="LLM-driven-Domain-aware-Recommendation"></a>
 
-### 🤖 LLM-driven-Domain-aware-Recommendation
+### LLM-driven Domain-aware Recommendation
+
+#### 🌟 LLM as Encoder
 
 - **Towards Universal Sequence Representation Learning for Recommender Systems.** [KDD'22] [_[paper]_](https://dl.acm.org/doi/10.1145/3534678.3539381) [_[code]_](https://github.com/RUCAIBox/UniSRec)
 
@@ -288,7 +321,13 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **RecGPT: A Foundation Model for Sequential Recommendation.** [EMNLP'25] [_[paper]_](https://arxiv.org/abs/2506.06270) [_[code]_](https://github.com/HKUDS/RecGPT)
 
+- **A Multi-Modal Prompt-Tuning Framework for Non-Overlapping Multi-Domain Recommendation.** [TMM'25] [_[paper]_](https://ieeexplore.ieee.org/document/11303986) [_[code]_](https://github.com/Lili1013/MPF_NMDR)
+
 - **LeCDSR: Large language model enhanced cross-domain sequential recommendation.** [IF'26] [_[paper]_](https://doi.org/10.1016/j.inffus.2025.103762) [_[code]_](https://github.com/solozhu/LeCDSR)
+
+- **Universal Item Tokenization for Transferable Generative Recommendation.** [ArXiV'25] [_[paper]_](https://arxiv.org/pdf/2504.04405) [_[code]_](https://github.com/RUCAIBox/UTGRec)
+
+#### 🌟 LLM as Assistant
 
 - **LLM4MSR: An LLM-Enhanced Paradigm for Multi-Scenario Recommendation.** [CIKM'24] [_[paper]_](https://dl.acm.org/doi/abs/10.1145/3627673.3679743) [_[code]_](https://github.com/Applied-Machine-Learning-Lab/LLM4MSR)
 
@@ -312,6 +351,9 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **LLM-EDT: Large Language Models Enhanced Cross-domain Sequential Recommendation with Dual-phase Training.** [SIGIR'26] [_[paper]_](https://arxiv.org/abs/2511.19931) [_[code]_](https://github.com/Applied-Machine-Learning-Lab/SIGIR-26-LLM-EDT)
 
+
+#### 🌟 LLM as Recommender
+
 - **Knowledge Plugins: Enhancing Large Language Models for Domain-Specific Recommendations.** [arXiv'23] [_[paper]_](https://arxiv.org/abs/2311.10779) [_[code]_](https://github.com/microsoft/RecAI/tree/main/Knowledge_Plugin)
 
 - **Exploring User Retrieval Integration towards Large Language Models for Cross-Domain Sequential Recommendation.** [arXiv'24] [_[paper]_](https://arxiv.org/abs/2406.03085) [_[code]_](https://github.com/TingJShen/URLLM)
@@ -324,11 +366,13 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 - **Large Language Model Empowered Recommendation Meets All-domain Continual Pre-Training.** [arXiv'25] [_[paper]_](https://arxiv.org/abs/2504.08949)
 
+- **Investigating Cross-Domain Capabilities of LLMs in Two-Stage Recommender Systems.** [WWW'25] [_[paper]_](https://dl.acm.org/doi/10.1145/3701716.3715449)
+
 - **WeaveRec: LLM-Based Cross-Domain Sequential Recommendation with Negative Transfer Mitigation.** [WWW'26] [_[paper]_](https://dl.acm.org/doi/abs/10.1145/3774904.3792365) [_[code]_](https://github.com/mertell/WeaveRec)
 
 <a id="Dataset-and-Benchmark"></a>
 
-### 🧩 Dataset-and-Benchmark
+### Datasets and Benchmarks
 
 #### 📦 Datasets
 
@@ -358,7 +402,7 @@ Recommender systems increasingly operate in heterogeneous environments involving
 
 <a id="Future-Directions-and-Challenges"></a>
 
-### 🚀 Future-Directions-and-Challenges
+### Challenges and Future Directions
 
 - **Generative Multi-Target Cross-Domain Recommendation.** [arXiv'25] [_[paper]_](https://arxiv.org/abs/2507.12871)
 
@@ -371,3 +415,4 @@ Recommender systems increasingly operate in heterogeneous environments involving
 - **Instructing and prompting large language models for explainable cross-domain recommendations.** [RecSys'24] [_[paper]_](https://dl.acm.org/doi/10.1145/3640457.3688137)
 
 - **Improved Accuracy, Declining Orders: Uncovering the Vicious Competition Trap in Multi-Domain Recommendation.** [KDD'25] [_[paper]_](https://dl.acm.org/doi/epdf/10.1145/3711896.3737235)
+
